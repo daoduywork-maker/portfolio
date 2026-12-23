@@ -1,21 +1,32 @@
 ---
-title: Iodine defect migration near the CsPbI₃ surface
-summary: How do the hopping barriers of iodine vacancies and interstitials change with depth below the surface? Slab models and nudged elastic band calculations, with a machine-learned potential planned for larger cells.
-question: How do the hopping barriers of iodine vacancies and interstitials change with depth below the surface?
+title: >-
+  Iodine defect migration in CsPbI₃: A study of strain and crystal orientation
+  effect
+summary: >-
+  How do strain and crystal orientation affect iodine migration and phase
+  stability in gamma phase CsPbI3 perovskites?
+question: >-
+  How do the hopping barriers of iodine vacancies and interstitials change with
+  depth below the surface?
 status: Ongoing
-tags: [DFT, NEB]
+tags:
+  - Research
+  - DFT,  first principle, perovskite, defects
 order: 1
 featured: true
 figureLabel: "[FIGURE: slab model with migration path]"
 facts:
-  - { label: Status, value: Ongoing }
-  - { label: Started, value: "[MONTH YEAR]" }
-  - { label: Material, value: CsPbI₃ }
-  - { label: Methods, value: "DFT, slab models, nudged elastic band" }
-  - { label: Code, value: "[DFT CODE AND VERSION]" }
-links: []
+  - label: Status
+    value: Ongoing
+  - label: Started
+    value: "[MONTH YEAR]"
+  - label: Material
+    value: CsPbI₃
+  - label: Methods
+    value: DFT, slab models, nudged elastic band
+  - label: Code
+    value: "[DFT CODE AND VERSION]"
 ---
-
 ## The question
 
 Iodine vacancies and interstitials are mobile defects in halide perovskites. Their barriers are usually computed in the bulk, but in a real film many of them sit close to a surface. This project asks how the hopping barrier changes, layer by layer, as the defect approaches the CsPbI₃ surface.
