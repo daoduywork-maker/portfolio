@@ -1,0 +1,187 @@
+# Forms for editing this site at https://app.pagescms.org
+# The field names must match src/content.config.ts, src/data/site.json and src/data/cv.json.
+media:
+  - name: figures
+    label: Figures
+    input: public/figures
+    output: /figures
+    categories: [image]
+    rename: safe
+  - name: documents
+    label: CV PDF
+    input: public/documents
+    output: /documents
+    extensions: [pdf]
+    rename: safe
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: '{primary}.md'
+    create: { label: Add a project }
+    view:
+      primary: title
+      fields: [title, status, order, featured]
+      sort: [order, title]
+      search: [title, summary]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        description: Shown on the home page and in the project list.
+      - name: question
+        label: Research question
+        type: text
+        description: Shown under the title on the project's own page. Leave empty to show the summary there instead.
+      - name: status
+        label: Status or date
+        type: string
+        required: true
+        description: For example `Ongoing` or `03.2026`.
+      - { name: tags, label: Tags, type: string, list: true }
+      - name: order
+        label: Position in the list
+        type: number
+        default: 100
+        description: Lower numbers come first.
+      - name: featured
+        label: Show on the home page
+        type: boolean
+        default: false
+        description: The home page shows the first three projects that have this switched on.
+      - name: figure
+        label: Main figure
+        type: image
+        options: { media: figures }
+      - name: figureLabel
+        label: Text shown while there is no main figure
+        type: string
+      - name: facts
+        label: Facts strip
+        type: object
+        list: { collapsible: { summary: '{label}: {value}' } }
+        fields:
+          - { name: label, label: Label, type: string, required: true }
+          - { name: value, label: Value, type: string, required: true }
+      - name: links
+        label: Links
+        type: object
+        list: { collapsible: { summary: '{label}' } }
+        fields:
+          - { name: label, label: Text, type: string, required: true }
+          - name: href
+            label: Web address
+            type: string
+            required: true
+            pattern: { regex: '^https?://\S+$', message: 'Start with https://' }
+      - name: body
+        label: Page text
+        type: rich-text
+        description: Write equations in LaTeX between dollar signs. Type `/` to insert a figure or a caption.
+        options:
+          media: figures
+          preserve:
+            - { start: '$$', end: '$$' }
+            - { start: '$', end: '$' }
+          html:
+            keep: [div.placeholder, div.caption]
+          snippets:
+            - label: Figure caption
+              source: |
+                <div class="caption">
+                  <p>What the figure shows, in one sentence.</p>
+                </div>
+
+  - name: site
+    label: Name and contact
+    type: file
+    path: src/data/site.json
+    operations: { delete: false }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: nameAlt, label: Name in Chinese, type: string, required: true }
+      - { name: tagline, label: Home page headline, type: string, required: true }
+      - name: description
+        label: Description for search engines
+        type: text
+        required: true
+      - { name: email, label: Email, type: string, required: true }
+      - name: github
+        label: GitHub link
+        type: string
+        description: Leave a link empty to hide it.
+        pattern: &link-pattern { regex: '^https?://\S+$', message: 'Start with https://' }
+      - { name: scholar, label: Google Scholar link, type: string, pattern: *link-pattern }
+      - { name: orcid, label: ORCID link, type: string, pattern: *link-pattern }
+      - { name: footerLine, label: Line at the bottom of each page, type: string, required: true }
+
+  - name: cv
+    label: CV
+    type: file
+    path: src/data/cv.json
+    operations: { delete: false }
+    fields:
+      - name: pdf
+        label: CV PDF
+        type: file
+        required: true
+        description: The file behind the Download buttons. The PDF and the CV page are separate, so update both.
+        options: { media: documents, extensions: [pdf] }
+      - { name: updated, label: Last updated, type: string, required: true }
+      - { name: contact, label: Contact line, type: string }
+      - name: summary
+        label: Short version on the home page
+        type: object
+        list: { collapsible: { summary: '{org}' } }
+        fields:
+          - { name: when, label: Dates, type: string }
+          - { name: org, label: Organisation, type: string }
+          - { name: what, label: Degree or role, type: string }
+      - name: pages
+        label: CV pages
+        type: object
+        required: true
+        list: { min: 1, collapsible: { summary: 'Page {index}' } }
+        fields:
+          - name: sections
+            label: Sections
+            type: block
+            blockKey: type
+            list: { collapsible: { collapsed: true, summary: '{heading}' } }
+            blocks:
+              - name: entries
+                label: Entries with dates and bullets
+                fields:
+                  - &heading { name: heading, label: Heading, type: string, required: true }
+                  - name: entries
+                    label: Entries
+                    type: object
+                    list: { collapsible: { summary: '{org}{plain}' } }
+                    fields:
+                      - { name: org, label: Organisation or title (bold), type: string }
+                      - { name: plain, label: Title (not bold), type: string }
+                      - { name: place, label: Place or year (right side), type: string }
+                      - { name: role, label: Degree or role, type: string }
+                      - { name: dates, label: Dates, type: string }
+                      - { name: bullets, label: Bullet points, type: text, list: true }
+              - name: lines
+                label: Plain lines
+                fields:
+                  - *heading
+                  - { name: lines, label: Lines, type: text, list: true }
+              - name: skills
+                label: Skills
+                fields:
+                  - *heading
+                  - name: skills
+                    label: Skills
+                    type: object
+                    list: { collapsible: { summary: '{label}' } }
+                    fields:
+                      - { name: label, label: Label, type: string, required: true }
+                      - { name: value, label: Value, type: string, required: true }

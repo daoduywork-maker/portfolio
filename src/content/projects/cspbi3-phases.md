@@ -26,7 +26,7 @@ links: []
 3. Automate the setup with Python scripts that turn a CIF file into a ready-to-run input.
 
 <div class="placeholder">[FIGURE: α and γ structures side by side]</div>
-<p class="caption">[CAPTION: WHAT THE FIGURE SHOWS, IN ONE SENTENCE]</p>
+<div class="caption">[CAPTION: WHAT THE FIGURE SHOWS, IN ONE SENTENCE]</div>
 
 ## Results
 

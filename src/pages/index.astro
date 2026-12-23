@@ -3,8 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import Media from '../components/Media.astro';
-import { site } from '../data/site.js';
-import { cv } from '../data/cv.js';
+import site from '../data/site.json';
+import cv from '../data/cv.json';
 import { url } from '../lib/url.js';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -21,7 +21,7 @@ const lead = papers.find((p) => p.data.featured);
         <p class="lede">I am a graduate student at the School of Materials Science and Engineering, Tsinghua University. I study how point defects form and move in halide perovskites, starting with CsPbI₃.</p>
         <p class="sub">My tools are density functional theory and molecular dynamics, and I am building toward machine-learned interatomic potentials to reach the length and time scales that defects need.</p>
         <div class="hero-actions">
-          <a class="btn btn-accent" href={url('cv.pdf')} download="Duy-Dao-CV.pdf">Download CV <Arrow kind="down" /></a>
+          <a class="btn btn-accent" href={url(cv.pdf)} download="Duy-Dao-CV.pdf">Download CV <Arrow kind="down" /></a>
           <a class="btn" href={url('projects/')}>See projects</a>
         </div>
       </div>
@@ -98,7 +98,7 @@ const lead = papers.find((p) => p.data.featured);
       <a class="btn" href={url('cv/')}>Open full CV</a>
     </div>
     <div class="entries">
-      {cv.summary.map((e) => (
+      {cv.summary?.map((e) => (
         <div class="cv-entry">
           <div class="when">{e.when}</div>
           <div class="what"><strong>{e.org}</strong><span>{e.what}</span></div>

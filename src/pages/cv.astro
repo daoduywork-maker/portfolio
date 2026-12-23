@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
-import { site } from '../data/site.js';
-import { cv } from '../data/cv.js';
+import site from '../data/site.json';
+import cv from '../data/cv.json';
 import { url } from '../lib/url.js';
 ---
 <Base title="Curriculum vitae" current="cv">
@@ -11,11 +11,11 @@ import { url } from '../lib/url.js';
       <div class="eyebrow">Last updated {cv.updated}</div>
       <h1 class="page-title">Curriculum vitae</h1>
     </div>
-    <a class="btn btn-accent btn-lg" href={url('cv.pdf')} download="Duy-Dao-CV.pdf">Download PDF <Arrow kind="down" /></a>
+    <a class="btn btn-accent btn-lg" href={url(cv.pdf)} download="Duy-Dao-CV.pdf">Download PDF <Arrow kind="down" /></a>
   </section>
 
   <section class="cv-stage">
-    {cv.pages.map((sections, i) => (
+    {cv.pages.map(({ sections }, i) => (
       <>
         <div class="sheet">
           {i === 0 && (
@@ -24,7 +24,7 @@ import { url } from '../lib/url.js';
               <span>{cv.contact}</span>
             </div>
           )}
-          {sections.map((s) => (
+          {sections?.map((s) => (
             <div class="cv-section">
               <h2>{s.heading}</h2>
               {s.entries?.map((e) => (
