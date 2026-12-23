@@ -21,13 +21,17 @@ Then open the address it prints (usually http://localhost:4321). The page reload
 
 If the repository is named `<your-username>.github.io`, the site lives at `https://<your-username>.github.io/`. With any other name it lives at `https://<your-username>.github.io/<repo-name>/`. Both work without changing anything.
 
+## Edit it in the browser
+
+Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open this repository to edit projects, contact details and the CV in forms. Each save is a commit to `main`, so it goes live after the rebuild. The forms are defined in `.pages.yml`. If you add or rename a field in the content files, update it there too, because saving a form removes fields it doesn't know.
+
 ## Where things are
 
 | To change | Edit |
 |---|---|
-| Name, email, profile links, footer line | `src/data/site.js` |
-| CV (both pages) | `src/data/cv.js` |
-| The downloadable CV | replace `public/cv.pdf` with your own PDF |
+| Name, email, profile links, footer line | `src/data/site.json` |
+| CV (both pages) | `src/data/cv.json` |
+| The downloadable CV | replace `public/documents/cv.pdf` with your own PDF |
 | A project | the matching file in `src/content/projects/` |
 | A published paper | a file in `src/content/research/` |
 | Colours and fonts | the top of `src/styles/global.css` |

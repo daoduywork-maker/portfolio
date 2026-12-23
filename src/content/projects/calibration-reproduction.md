@@ -24,7 +24,7 @@ links: []
 [HOW YOU REBUILT THE PIPELINE: DATA, FEATURES, MODELS, HOW YOU SELECTED AND EVALUATED]
 
 <div class="placeholder">[FIGURE: calibration curve of the selected models]</div>
-<p class="caption">[CAPTION: WHAT THE FIGURE SHOWS, IN ONE SENTENCE]</p>
+<div class="caption">[CAPTION: WHAT THE FIGURE SHOWS, IN ONE SENTENCE]</div>
 
 ## Results
 

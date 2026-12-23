@@ -30,14 +30,14 @@ Iodine vacancies and interstitials are mobile defects in halide perovskites. The
 4. Compare each barrier with the bulk value.
 
 <div class="placeholder">[FIGURE: slab geometry with the defect sites labelled by depth]</div>
-<p class="caption">[CAPTION: WHAT THE FIGURE SHOWS, IN ONE SENTENCE]</p>
+<div class="caption">[CAPTION: WHAT THE FIGURE SHOWS, IN ONE SENTENCE]</div>
 
 ## Results so far
 
 [YOUR MAIN RESULT IN TWO OR THREE SENTENCES. LEAD WITH THE NUMBER: THE BARRIER AT THE SURFACE AGAINST THE BARRIER IN THE BULK]
 
 <div class="placeholder">[FIGURE: migration barrier against depth below the surface]</div>
-<p class="caption">[CAPTION: WHAT THE FIGURE SHOWS, IN ONE SENTENCE]</p>
+<div class="caption">[CAPTION: WHAT THE FIGURE SHOWS, IN ONE SENTENCE]</div>
 
 ## What comes next
 
