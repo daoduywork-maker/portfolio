@@ -1,24 +1,23 @@
 {
-  "updated": "[MONTH YEAR]",
-  "contact": "[CITY, COUNTRY] · [YOUR EMAIL] · [PHONE] · [GITHUB OR WEBSITE]",
   "pdf": "/documents/cv.pdf",
+  "updated": "[December 2026]",
+  "contact": "[CITY, COUNTRY] · [daoduy.work@gmail.com] · [PHONE] · [GITHUB OR WEBSITE]",
   "summary": [
     {
-      "when": "[YEAR] – now",
+      "when": "[2026] – now",
       "org": "Tsinghua University",
       "what": "Graduate student, School of Materials Science and Engineering"
     },
     {
-      "when": "[YEAR] – [YEAR]",
+      "when": "[2022] – [2026]",
       "org": "Ho Chi Minh City University of Technology (VNU-HCM)",
-      "what": "[YOUR DEGREE AND MAJOR]"
+      "what": "[Bachelor in Engineering Physics]"
     }
   ],
   "pages": [
     {
       "sections": [
         {
-          "type": "entries",
           "heading": "Education",
           "entries": [
             {
@@ -40,10 +39,10 @@
                 "[THESIS TITLE]"
               ]
             }
-          ]
+          ],
+          "type": "entries"
         },
         {
-          "type": "entries",
           "heading": "Research Experience",
           "entries": [
             {
@@ -67,14 +66,14 @@
                 "[WHAT YOU DID AND WHAT CAME OUT OF IT]"
               ]
             }
-          ]
+          ],
+          "type": "entries"
         }
       ]
     },
     {
       "sections": [
         {
-          "type": "entries",
           "heading": "Projects",
           "entries": [
             {
@@ -91,34 +90,34 @@
                 "Rebuilt the pipeline of a published paper on NBA betting models that compares model selection by accuracy and by calibration."
               ]
             }
-          ]
+          ],
+          "type": "entries"
         },
         {
-          "type": "lines",
           "heading": "Publications",
           "lines": [
             "[AUTHORS. TITLE. JOURNAL, VOLUME, PAGES (YEAR). OR REMOVE THIS SECTION]"
-          ]
+          ],
+          "type": "lines"
         },
         {
-          "type": "lines",
           "heading": "Talks and Posters",
           "lines": [
             "[TITLE. EVENT, CITY (MONTH YEAR). OR REMOVE THIS SECTION]"
-          ]
+          ],
+          "type": "lines"
         },
         {
-          "type": "entries",
           "heading": "Awards and Scholarships",
           "entries": [
             {
               "plain": "[AWARD OR SCHOLARSHIP, AWARDING BODY]",
               "place": "[YEAR]"
             }
-          ]
+          ],
+          "type": "entries"
         },
         {
-          "type": "skills",
           "heading": "Skills",
           "skills": [
             {
@@ -133,7 +132,8 @@
               "label": "Languages",
               "value": "Vietnamese (native), English ([LEVEL]), [OTHER LANGUAGES AND LEVELS]"
             }
-          ]
+          ],
+          "type": "skills"
         }
       ]
     }
