@@ -32,7 +32,7 @@ const papers = (await getCollection('research')).sort((a, b) => a.data.order - b
             ))}
           </div>
         </div>
-        <Media figure={p.data.figure} label={p.data.figureLabel} alt={p.data.title} />
+        <Media figure={p.data.figure} whole={p.data.figureWhole} label={p.data.figureLabel} alt={p.data.title} />
       </article>
     ))}
     <div class="rows-foot">

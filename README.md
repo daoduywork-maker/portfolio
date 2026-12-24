@@ -50,7 +50,7 @@ Copy `src/content/research/example-paper.md` and fill it in. The paper with `fea
 
 ## Add a figure
 
-Put the image in `public/figures/`, then set `figure: figures/your-file.png` in the top block of the project or paper. Inside a project's text, use `![description](/figures/your-file.png)`.
+Put the image in `public/figures/`, then set `figure: figures/your-file.png` in the top block of the project or paper. Add `figureWhole: true` to show a diagram or plot without cropping its edges. Inside a project's text, use `![description](/figures/your-file.png)`.
 
 ## Maths
 

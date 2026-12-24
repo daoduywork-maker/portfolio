@@ -56,7 +56,7 @@ const lead = papers.find((p) => p.data.featured);
 
       {lead && (
         <article class="lead-card">
-          <Media figure={lead.data.figure} label={lead.data.figureLabel} alt={lead.data.title} />
+          <Media figure={lead.data.figure} whole={lead.data.figureWhole} label={lead.data.figureLabel} alt={lead.data.title} />
           <div class="body">
             <div class="meta">
               <span class="pill pill-research">Peer-reviewed research</span>
@@ -76,7 +76,7 @@ const lead = papers.find((p) => p.data.featured);
       <div class="cards">
         {featured.map((p) => (
           <article class="card">
-            <Media figure={p.data.figure} label={p.data.figureLabel} alt={p.data.title} />
+            <Media figure={p.data.figure} whole={p.data.figureWhole} label={p.data.figureLabel} alt={p.data.title} />
             <div class="meta">
               <span class="pill pill-project">Project</span>
               <span>{p.data.status}</span>
