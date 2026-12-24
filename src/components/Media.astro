@@ -1,10 +1,11 @@
 ---
 // Shows a figure if one is set, otherwise a labelled placeholder box.
+// Figures are cropped to fill the box unless `whole` is set.
 import { url } from '../lib/url.js';
-const { figure, label = '[FIGURE]', alt = '', class: cls = '' } = Astro.props;
+const { figure, label = '[FIGURE]', alt = '', whole = false, class: cls = '' } = Astro.props;
 ---
 {figure ? (
-  <div class={`media ${cls}`}><img class="figure-img" src={url(figure)} alt={alt} loading="lazy" /></div>
+  <div class={`media ${whole ? 'whole' : ''} ${cls}`}><img class="figure-img" src={url(figure)} alt={alt} loading="lazy" /></div>
 ) : (
   <div class={`media placeholder ${cls}`}>{label}</div>
 )}

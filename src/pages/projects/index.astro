@@ -30,7 +30,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             {p.data.links.map((l) => <a class="text-link plain" href={l.href}>{l.label}</a>)}
           </div>
         </div>
-        <Media figure={p.data.figure} label={p.data.figureLabel} alt={p.data.title} />
+        <Media figure={p.data.figure} whole={p.data.figureWhole} label={p.data.figureLabel} alt={p.data.title} />
       </article>
     ))}
     <div class="rows-foot">

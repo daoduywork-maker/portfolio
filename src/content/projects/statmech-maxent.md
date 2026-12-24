@@ -6,6 +6,8 @@ status: "[MM.YYYY]"
 tags: [Notes, LaTeX]
 order: 3
 featured: true
+figure: /figures/thermodynamic-potentials.svg
+figureWhole: true
 figureLabel: "[FIGURE: a page or key equation from the notes]"
 facts:
   - { label: Status, value: "[STATUS]" }

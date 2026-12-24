@@ -58,6 +58,11 @@ content:
         label: Main figure
         type: image
         options: { media: figures }
+      - name: figureWhole
+        label: Show the whole figure
+        type: boolean
+        default: false
+        description: Switch on for diagrams and plots, so the edges are not cropped.
       - name: figureLabel
         label: Text shown while there is no main figure
         type: string
