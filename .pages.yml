@@ -87,7 +87,7 @@ content:
       - name: body
         label: Page text
         type: rich-text
-        description: Write equations in LaTeX between dollar signs. Type `/` to insert a figure or a caption.
+        description: 'To add a picture, drag it in, paste it, or type / on an empty line and choose Image. Use JPG, PNG or WebP; HEIC photos from an iPhone are refused. Write equations in LaTeX between dollar signs.'
         options: &body-options
           media: figures
           preserve:
@@ -96,10 +96,10 @@ content:
           html:
             keep: [div.placeholder, div.caption]
           snippets:
-            - label: Figure caption
+            - label: Caption
               source: |
                 <div class="caption">
-                  <p>What the figure shows, in one sentence.</p>
+                  <p>What the picture shows, in one sentence.</p>
                 </div>
 
   - name: blog
@@ -145,7 +145,7 @@ content:
       - name: body
         label: Post
         type: rich-text
-        description: Write equations in LaTeX between dollar signs. Type `/` to insert a picture or a caption.
+        description: 'To add a picture, drag it in, paste it, or type / on an empty line and choose Image. Use JPG, PNG or WebP; HEIC photos from an iPhone are refused. Write equations in LaTeX between dollar signs.'
         options: *body-options
 
   - name: site
