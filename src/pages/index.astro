@@ -26,23 +26,18 @@ const lead = papers.find((p) => p.data.featured);
         </div>
       </div>
     </div>
-    <div class="hero-visual" data-phase="a">
-      <div id="lattice" class="lattice" role="img" aria-label="Animated atomic model. A cubic CsPbI₃ perovskite lattice rotates while an iodine vacancy hops between sites, then comes apart and reassembles as a single MoS₂ layer, where a sulfur atom leaves and platinum atoms cluster into the vacancy. The loop then returns to the perovskite."></div>
-      <div class="legends">
-        <div class="legend" data-for="a">
-          <span>CsPbI₃, cubic α phase</span>
-          <span><i style="width: 12px; height: 12px; border: 2px dashed var(--accent)"></i>I vacancy</span>
-          <span><i style="width: 12px; height: 12px; background: #8f9bab"></i>Cs</span>
-          <span><i style="width: 10px; height: 10px; background: var(--ink)"></i>Pb</span>
-          <span><i style="width: 8px; height: 8px; background: var(--accent)"></i>I</span>
-        </div>
-        <div class="legend" data-for="b">
-          <span>Pt cluster at an S vacancy in MoS₂</span>
-          <span><i style="width: 12px; height: 12px; border: 2px dashed var(--accent)"></i>S vacancy</span>
-          <span><i style="width: 11px; height: 11px; background: #d9731a"></i>Pt</span>
-          <span><i style="width: 10px; height: 10px; background: var(--ink)"></i>Mo</span>
-          <span><i style="width: 8px; height: 8px; background: var(--accent)"></i>S</span>
-        </div>
+    <div class="hero-visual" data-phase="alpha">
+      <canvas id="lattice" class="lattice" role="img" aria-label="Animated atomic model of CsPbI₃. A cubic perovskite lattice of corner-sharing PbI₆ octahedra rotates while an iodine vacancy hops between sites. The octahedra then tilt to form the orthorhombic γ phase, which is stretched in plane by tensile strain before the loop returns to the cubic phase."></canvas>
+      <div class="phases">
+        <span data-for="alpha">α-CsPbI₃, cubic</span>
+        <span data-for="gamma">γ-CsPbI₃, orthorhombic</span>
+        <span data-for="strain">γ-CsPbI₃, tensile strain (exaggerated)</span>
+      </div>
+      <div class="legend">
+        <span><i style="width: 12px; height: 12px; border: 2px dashed var(--accent)"></i>I vacancy</span>
+        <span><i style="width: 12px; height: 12px; background: #8f9bab"></i>Cs</span>
+        <span><i style="width: 10px; height: 10px; background: var(--ink)"></i>Pb</span>
+        <span><i style="width: 8px; height: 8px; background: var(--accent)"></i>I</span>
       </div>
     </div>
   </section>
