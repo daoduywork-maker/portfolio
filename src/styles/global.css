@@ -87,18 +87,15 @@ h1, h2, h3, p { margin: 0; }
 .hero-copy .sub { font-size: 20px; line-height: 1.6; color: var(--text-soft); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .hero-visual { flex: 1.5 1 480px; min-width: 0; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-.lattice { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1 / 1; }
-.lattice > div { position: absolute; transform: translate(-50%, -50%); }
-.lattice .atom { aspect-ratio: 1 / 1; border-radius: 50%; }
-.lattice .bond { height: 1px; background: var(--ink); }
-.lattice .ring { aspect-ratio: 1 / 1; border-radius: 50%; border: 2px dashed var(--accent); }
+.lattice { display: block; width: 100%; aspect-ratio: 1 / 1; }
 .legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; font-family: var(--mono); font-size: 15px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
-/* Two legends share one spot; the animation sets data-phase to show the right one. */
-.legends { display: grid; }
-.legends .legend { grid-area: 1 / 1; transition: opacity 0.4s; }
-.hero-visual[data-phase='a'] .legend[data-for='b'],
-.hero-visual[data-phase='b'] .legend[data-for='a'] { opacity: 0; visibility: hidden; }
+/* The phase names share one spot; the animation sets data-phase to show the right one. */
+.phases { display: grid; text-align: center; font-family: var(--mono); font-size: 15px; color: var(--ink); }
+.phases span { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.4s; }
+.hero-visual[data-phase='alpha'] [data-for='alpha'],
+.hero-visual[data-phase='gamma'] [data-for='gamma'],
+.hero-visual[data-phase='strain'] [data-for='strain'] { opacity: 1; visibility: visible; }
 .legend i { display: inline-block; border-radius: 50%; }
 
 /* Home: featured work */
