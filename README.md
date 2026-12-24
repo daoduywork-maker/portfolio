@@ -23,7 +23,7 @@ If the repository is named `<your-username>.github.io`, the site lives at `https
 
 ## Edit it in the browser
 
-Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open this repository to edit projects, contact details and the CV in forms. Each save is a commit to `main`, so it goes live after the rebuild. The forms are defined in `.pages.yml`. If you add or rename a field in the content files, update it there too, because saving a form removes fields it doesn't know.
+Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open this repository to edit projects, blog posts, contact details and the CV in forms. Each save is a commit to `main`, so it goes live after the rebuild. The forms are defined in `.pages.yml`. If you add or rename a field in the content files, update it there too, because saving a form removes fields it doesn't know.
 
 ## Where things are
 
@@ -33,6 +33,7 @@ Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open thi
 | CV (both pages) | `src/data/cv.json` |
 | The downloadable CV | replace `public/documents/cv.pdf` with your own PDF |
 | A project | the matching file in `src/content/projects/` |
+| A blog post | the matching file in `src/content/blog/` |
 | A published paper | a file in `src/content/research/` |
 | Colours and fonts | the top of `src/styles/global.css` |
 | Home page text | `src/pages/index.astro` |
@@ -43,6 +44,10 @@ Everything in `[SQUARE BRACKETS]` is a placeholder waiting for your content.
 ## Add a project
 
 Copy a file in `src/content/projects/`, rename it (the file name becomes the web address), and edit it. The top block sets the title, tags, facts and links; the text below is the page body, written in Markdown. Set `featured: true` to show it on the home page (the first three by `order` are shown).
+
+## Write a blog post
+
+Use **Blog → Write a post** in the browser editor, or copy a file in `src/content/blog/`. Posts are listed newest first by `date`, and the latest three appear on the home page. Set `draft: true` to keep a post off the site; the file is still readable in a public repository.
 
 ## Add a paper
 

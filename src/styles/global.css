@@ -58,6 +58,7 @@ h1, h2, h3, p { margin: 0; }
 .pill { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink); }
 .pill-project { background: var(--ink); border-color: var(--ink); color: #fff; }
 .pill-research { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pill-opinion { background: var(--wash); }
 .btn {
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px;
   border-radius: 999px; border: 1px solid var(--ink); font-weight: 500; text-decoration: none;
@@ -127,6 +128,8 @@ h1, h2, h3, p { margin: 0; }
 .cv-entry .when { flex: 0 0 160px; font-family: var(--mono); font-size: 15px; color: var(--muted); padding-top: 4px; }
 .cv-entry .what { flex: 1 1 320px; min-width: 0; }
 .cv-entry .what strong { display: block; font-size: 22px; font-weight: 500; }
+.cv-entry .what a { text-decoration: none; }
+#blog + #cv { padding-top: 0; }
 .cv-entry .what span { color: var(--text-soft); }
 
 /* List pages: research and projects */
@@ -144,6 +147,8 @@ h1, h2, h3, p { margin: 0; }
 .row .media { flex: 1 1 260px; min-width: 0; max-width: 360px; aspect-ratio: 4 / 3; }
 .rows-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 32px; border-top: 1px solid var(--line); }
 .rows-foot p { font-size: 20px; color: var(--text-soft); max-width: 560px; }
+
+.rows-empty { padding: 40px 0; border-top: 1px solid var(--ink); font-size: 20px; color: var(--text-soft); }
 
 /* Single project page */
 .project-head { padding-top: 40px; padding-bottom: 56px; }
@@ -172,6 +177,10 @@ h1, h2, h3, p { margin: 0; }
 .next > .wrap { padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; }
 .next .name { margin-top: 10px; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; }
 
+/* Blog post: a narrower column for longer reading, and pictures at their own shape. */
+.post-text > * { max-width: 800px; }
+.post-text img { aspect-ratio: auto; min-height: 0; height: auto; }
+
 /* CV page */
 .cv-head { padding-top: 72px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
 .cv-head .page-title { margin-top: 24px; }
@@ -197,6 +206,7 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 640px) {
   body { font-size: 17px; }
   .wrap { padding-left: 16px; padding-right: 16px; }
+  .nav { column-gap: 16px; }
   .lede { font-size: 21px; }
   .prose { font-size: 19px; }
   .prose h2 { font-size: 30px; }

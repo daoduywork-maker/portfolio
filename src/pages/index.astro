@@ -5,12 +5,14 @@ import Arrow from '../components/Arrow.astro';
 import Media from '../components/Media.astro';
 import site from '../data/site.json';
 import cv from '../data/cv.json';
+import { formatDate, getPosts } from '../lib/posts.js';
 import { url } from '../lib/url.js';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured).slice(0, 3);
 const papers = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
 const lead = papers.find((p) => p.data.featured);
+const posts = (await getPosts()).slice(0, 3);
 ---
 <Base>
   <section class="wrap hero">
@@ -85,6 +87,24 @@ const lead = papers.find((p) => p.data.featured);
       </div>
     </div>
   </section>
+
+  {posts.length > 0 && (
+    <section class="wrap cv-summary" id="blog">
+      <div class="intro">
+        <h2 class="section-title">From the blog</h2>
+        <p>Personal opinions, separate from my research.</p>
+        <a class="btn" href={url('blog/')}>See all posts</a>
+      </div>
+      <div class="entries">
+        {posts.map((p) => (
+          <div class="cv-entry">
+            <div class="when">{formatDate(p.data.date, 'short')}</div>
+            <div class="what"><strong><a href={url(`blog/${p.id}/`)}>{p.data.title}</a></strong><span>{p.data.summary}</span></div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="wrap cv-summary" id="cv">
     <div class="intro">
