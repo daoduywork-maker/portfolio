@@ -88,7 +88,7 @@ content:
         label: Page text
         type: rich-text
         description: Write equations in LaTeX between dollar signs. Type `/` to insert a figure or a caption.
-        options:
+        options: &body-options
           media: figures
           preserve:
             - { start: '$$', end: '$$' }
@@ -101,6 +101,52 @@ content:
                 <div class="caption">
                   <p>What the figure shows, in one sentence.</p>
                 </div>
+
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    create: { label: Write a post }
+    view:
+      primary: title
+      fields: [title, date, draft]
+      sort: [date, title]
+      search: [title, summary]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        description: One or two sentences, shown in the list of posts and under the title.
+      - name: date
+        label: Date
+        type: date
+        required: true
+        description: Newest posts come first. A future date does not delay the post.
+      - { name: tags, label: Topics, type: string, list: true }
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: Switch on to keep the post off the site. Drafts can still be read in the public GitHub repository.
+      - name: figure
+        label: Main picture
+        type: image
+        options: { media: figures }
+        description: Optional. Posts without a picture show text only.
+      - name: figureWhole
+        label: Show the whole picture
+        type: boolean
+        default: false
+        description: Switch on for diagrams and plots, so the edges are not cropped.
+      - name: body
+        label: Post
+        type: rich-text
+        description: Write equations in LaTeX between dollar signs. Type `/` to insert a picture or a caption.
+        options: *body-options
 
   - name: site
     label: Name and contact
