@@ -1,15 +1,15 @@
 {
   "pdf": "/documents/cv.pdf",
-  "updated": "[December 2026]",
-  "contact": "[CITY, COUNTRY] · [daoduy.work@gmail.com] · [PHONE] · [GITHUB OR WEBSITE]",
+  "updated": "December 2026",
+  "contact": "daoduy.work@gmail.com · https://github.com/daoduywork-maker",
   "summary": [
     {
-      "when": "[2026] – now",
+      "when": "2026 – now",
       "org": "Tsinghua University",
       "what": "Graduate student, School of Materials Science and Engineering"
     },
     {
-      "when": "[2022] – [2026]",
+      "when": "2022 – 2026",
       "org": "Ho Chi Minh City University of Technology (VNU-HCM)",
       "what": "[Bachelor in Engineering Physics]"
     }
